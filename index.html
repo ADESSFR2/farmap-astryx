@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmap Astryx</title>
+  <meta name="description" content="Carte des zones de farm d'Astryx World : cherchez un item, voyez où le farmer.">
+  <link rel="icon" href="assets/items/Ore_Gold.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <h1>Farmap <span>Astryx</span></h1>
+        <p>Où farmer chaque ressource d'Astryx World</p>
+      </div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Rechercher un item… (ex : fer, cuir, saumon)" autocomplete="off" spellcheck="false">
+      <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <nav class="tabs">
+        <button class="tab active" data-tab="zones">Zones</button>
+        <button class="tab" data-tab="catalog">Catalogue</button>
+        <button class="tab edit-only" data-tab="edit">Édition</button>
+      </nav>
+
+      <section id="tab-zones" class="tab-body">
+        <div id="detail"></div>
+      </section>
+
+      <section id="tab-catalog" class="tab-body" hidden>
+        <div class="catalog-controls">
+          <input id="cat-filter" type="search" placeholder="Filtrer le catalogue…" autocomplete="off">
+          <select id="cat-select"></select>
+          <label class="check"><input id="cat-only" type="checkbox"> Seulement les items répertoriés</label>
+        </div>
+        <p id="cat-count" class="muted small"></p>
+        <div id="catalog" class="catalog"></div>
+      </section>
+
+      <section id="tab-edit" class="tab-body" hidden>
+        <h2>Mode édition</h2>
+        <p class="muted small">Cliquez sur la carte pour poser un point. La ligne à coller dans <code>data/farms.js</code> est générée automatiquement (zone détectée).</p>
+        <label class="field">Item (id)
+          <input id="edit-item" placeholder="Ore_Iron" autocomplete="off">
+        </label>
+        <pre id="edit-snippet" class="snippet">Cliquez sur la carte…</pre>
+        <button id="edit-copy" class="btn">Copier la ligne</button>
+        <hr>
+        <h3>Tracer un contour de zone</h3>
+        <p class="muted small">Chaque clic ajoute un sommet. Copiez ensuite le tableau dans <code>poly</code> de <code>data/zones.js</code>.</p>
+        <pre id="edit-poly" class="snippet">[]</pre>
+        <div class="row">
+          <button id="poly-copy" class="btn">Copier le contour</button>
+          <button id="poly-undo" class="btn ghost">Annuler le dernier</button>
+          <button id="poly-clear" class="btn ghost">Effacer</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="viewport" class="viewport">
+        <div id="stage" class="stage">
+          <img id="map-img" alt="Carte d'Astryx World" draggable="false">
+          <svg id="zones-svg" class="zones-svg"></svg>
+          <div id="pins" class="pins"></div>
+        </div>
+      </div>
+      <div class="map-tools">
+        <button id="zoom-in" class="tool" title="Zoom avant">+</button>
+        <button id="zoom-out" class="tool" title="Zoom arrière">−</button>
+        <button id="zoom-fit" class="tool" title="Recentrer">⤢</button>
+      </div>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="toast" class="toast" hidden></div>
+    </section>
+  </main>
+
+  <script src="data/zones.js"></script>
+  <script src="data/items.js"></script>
+  <script src="data/items-overrides.js"></script>
+  <script src="data/farms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
