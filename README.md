@@ -66,3 +66,12 @@ python tools/build_items.py
 Le script lit `Assets.zip` du client Hytale (items vanilla + noms FR officiels) et les logs/cache
 du client (icônes custom envoyées par le serveur Astryx). Relancez-le après une session de jeu
 pour récupérer les nouvelles icônes Astryx. Chemins configurables en haut du script.
+
+## Licence
+
+Le code de ce projet (HTML, CSS, JavaScript, scripts Python) est sous licence [MIT](LICENSE).
+
+Les icônes, images, noms d'items et autres assets issus de Hytale ou du serveur Astryx World
+(notamment `assets/items/` et `data/items.js`) restent la propriété de leurs auteurs respectifs
+(Hypixel Studios, Astryx World) et **ne sont pas couverts par la licence MIT**. Ce projet est
+une carte communautaire non officielle, sans lien avec Hypixel Studios ni avec Astryx World.
